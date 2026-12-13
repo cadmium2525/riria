@@ -1,0 +1,9 @@
+空の残響 — Elysia
+Three.js r180 — MIT, see Three.txt
+Rapier 3D JavaScript bindings @dimforge/rapier3d-compat 0.19.0 — Apache License 2.0, see Apache-2.0.txt
+https://github.com/dimforge/rapier.js
+
+主人公の正面画は依頼者提供。設定画、空、遠景、石、植物の制作には OpenAI の画像生成を使用。
+BGM「Noon in Elysia」および効果音は cadmium2525/mp4mp3 の「かなでる」で制作。
+https://github.com/cadmium2525/mp4mp3
+公開版に同ツールのコードは含まれません。
