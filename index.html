@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#152d43">
 <title>空の残響 ─ 廃都エリシア</title>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=ee61921ca336">
 </head>
 <body>
 <canvas id="view" aria-label="廃都エリシアの3D探索"></canvas>
@@ -18,7 +18,7 @@
    <button id="audio" aria-label="サウンド" title="サウンド"><svg><use id="volume" href="#music"/></svg></button>
    <button id="settings" aria-label="設定と操作方法" title="設定と操作方法 (Esc)"><svg><use href="#gear"/></svg></button>
  </nav>
- <div id="hero"><div class="portrait"></div><div><strong>リリア</strong><span id="vital"><span></span></span></div></div>
+ <button id="hero" title="リリアの鑑賞 (P)" aria-label="リリアの鑑賞"><span class="portrait"></span><span><strong>リリア <svg><use href="#crystal"/></svg></strong><span id="vital"><span></span></span></span></button>
  <div id="stick"><div></div></div>
  <div id="actions">
   <button id="dash" title="ダッシュ"><svg><use href="#run"/></svg><kbd>Shift</kbd></button>
@@ -29,6 +29,24 @@
  <button id="use" hidden><kbd>F</kbd><svg><use href="#crystal"/></svg>残響に触れる</button>
  <div id="notice" role="status" hidden></div>
 </main>
+<aside id="studio" hidden aria-label="リリアの鑑賞">
+ <div id="signature"><span>LYRIA</span><strong>リリア</strong></div>
+ <div class="studioTop">
+  <button id="studioAudio" aria-label="サウンド"><svg><use href="#music"/></svg></button>
+  <button id="back" aria-label="探索に戻る" title="探索に戻る (Esc)"><svg viewBox="0 0 32 32"><path d="M7 7l18 18M7 25 25 7"/></svg></button>
+ </div>
+ <div id="stageControls">
+   <button id="play" title="一時停止 (Space)" aria-label="一時停止"><svg viewBox="0 0 32 32"><path d="M11 7v18M21 7v18" stroke-width="4"/></svg></button>
+   <div id="scenes" role="group" aria-label="モーション">
+    <button data-act="auto" aria-pressed="true">おまかせ</button>
+    <button data-act="face" aria-pressed="false">表情</button>
+    <button data-act="turn" aria-pressed="false">ターン</button>
+    <button data-act="run" aria-pressed="false">走る</button>
+    <button data-act="fly" aria-pressed="false">滑空</button>
+   </div>
+ </div>
+ <div id="orbitHint"><svg viewBox="0 0 32 32"><path d="M12 22C5 21 2 18 2 15s6-6 14-6 14 3 14 6-4 6-12 7m5-5-5 5 5 4"/></svg>ドラッグで回転</div>
+</aside>
 <dialog id="panel">
  <header><svg><use id="panelIcon" href="#book"/></svg><h2></h2><button id="close" aria-label="閉じる">×</button></header>
  <section id="content"></section>
@@ -47,5 +65,5 @@
  <symbol id="wings" viewBox="0 0 48 48"><path d="M24 39C19 12 7 22 2 9c-1 10 4 15 10 16l-5 1c3 4 7 6 12 6l-5 2 10 5c5-27 17-17 22-30 1 10-4 15-10 16l5 1c-3 4-7 6-12 6l5 2Z" fill="currentColor"/></symbol>
  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 7 19 19 8 24 13 13Z"/><path d="m23 7-4 12-6-6Z" fill="currentColor"/></symbol>
 </defs></svg>
-<script src="./game.min.js" defer></script>
+<script src="./game.min.js?v=981c088a3bdd" defer></script>
 </body></html>
