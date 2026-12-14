@@ -32,7 +32,6 @@ nav b{position:absolute;top:-1px;right:0;background:var(--gold);width:10px;heigh
 #vital span{display:block;height:100%;background:linear-gradient(90deg,#38dcb0,#b2ffbb);transform-origin:left}
 #actions{top:auto;bottom:20px;gap:24px;right:6px;align-items:end}
 #actions button{width:68px;height:68px;border:1.5px solid #fff9da;outline:1px solid #ffecc0a6;outline-offset:3px}
-#actions button+button{height:78px;width:78px;margin-bottom:21px}
 #actions button:active,#dash.on{background:#9a7939c7;box-shadow:0 0 18px var(--gold)}
 #actions svg{width:54%;height:54%}
 kbd{font:600 13px Georgia,sans-serif;background:#142537d9;color:#fffde8;border:1px solid #fffbd5cc;border-radius:5px;padding:2px 7px;box-shadow:0 1px 3px #10233588}
@@ -69,7 +68,6 @@ section canvas{width:min(100%,52vh);aspect-ratio:1;display:block;margin:auto;bor
  #hero{left:50%;transform:translateX(-50%);bottom:0}
  #hero strong{font-size:13px}#vital{height:6px;width:118px;margin-top:3px}
  #actions{gap:19px;bottom:12px}
- #actions button{width:58px;height:58px}#actions button+button{width:66px;height:66px;margin-bottom:30px}
  #quest{top:10px;left:calc(var(--map) + 10px)}#quest strong{font-size:16px}#quest>span{font-size:12px;padding:4px;gap:4px;margin-top:3px}
  nav{gap:8px;top:4px}nav button{width:39px;height:39px}
  #tip{bottom:41px;font-size:12px}
@@ -177,3 +175,131 @@ section canvas{width:min(100%,52vh);aspect-ratio:1;display:block;margin:auto;bor
  .sheetPair figure{min-height:0;padding:6px 0}
  .sheetPair figure+figure:after{inset:0 1% auto;height:1px;width:auto;background:linear-gradient(90deg,transparent,#d4c4a3 20%,#d4c4a3 80%,transparent)}
 }
+/* Field guide and the constellation of thumb controls */
+#health{display:block;height:9px;margin-top:6px;background:#182742bc;border:1px solid #fff1cf;border-radius:9px;overflow:hidden;box-shadow:0 1px 5px #18203991}
+#health span{display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,#ff8671,#ffca85)}
+#vital{margin-top:4px;height:6px}
+#damageShade{position:fixed;inset:0;opacity:0;background:radial-gradient(ellipse at center,transparent 46%,#b72331ae);pointer-events:none;z-index:-1}
+#opponent{position:absolute;left:50%;transform:translateX(-50%);top:5px;width:clamp(189px,23vw,342px);text-align:center;filter:drop-shadow(0 1px 5px #10243fc2);color:var(--ivory)}
+#opponent strong{display:block;font:700 18px var(--serif);white-space:nowrap;letter-spacing:.05em;text-shadow:var(--shadow)}
+#opponent .bar{margin:7px 14px;height:9px;position:relative;background:#271e39d6;border:1px solid #ffedb9;border-radius:12px;box-shadow:0 1px 3px #23164180}
+#opponent .bar:before,#opponent .bar:after{content:"";position:absolute;width:7px;height:7px;top:50%;transform:translateY(-50%) rotate(45deg);background:#4e3555;border:2px solid var(--gold)}
+#opponent .bar:before{left:-14px}#opponent .bar:after{right:-14px}
+#opponent .bar span{display:block;transform-origin:left;height:100%;border-radius:10px;background:linear-gradient(0deg,#dc6a50,#ffb281);transition:transform .17s}
+#opponent small{font:bold 13px var(--serif);text-shadow:var(--shadow);letter-spacing:.08em;background:linear-gradient(90deg,transparent,#17243aaa 15% 85%,transparent);padding:3px 22px}
+#opponent small:empty{display:none}
+#combatNumbers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#combatNumbers i{position:absolute;line-height:1;font:italic bold clamp(23px,2.4vw,45px) Georgia,serif;text-shadow:-1px 0 2px #411d28,1px 1px 2px #411d28,0 2px 8px #1e2142b0;will-change:transform}
+#actions{font-size:10px;display:block;bottom:1.8em;right:1em}
+#actions button{position:absolute;bottom:0;right:0;touch-action:none;margin:0;width:6.4em;height:6.4em}
+#actions #strike{right:4.42em;bottom:.54em;width:8.72em;height:8.72em;border-color:#fffcd8;background:radial-gradient(ellipse at 40% 26%,#864bade0,#39317acd 56%,#1d214dc9);outline:1px solid #ffe9b2;box-shadow:inset 0 0 14px #aeeaffb9,0 3px 10px #14284e88}
+#actions #strike svg{width:64%;height:64%}
+#actions #strike.on{background:radial-gradient(#ad99ff,#564bee80);box-shadow:0 0 26px #a57dff,inset 0 0 8px white}
+#actions #jump{right:0;bottom:10.42em}
+#actions #dash{right:15.32em;bottom:0}
+#actions #command{right:15.21em;bottom:9.47em;border-color:#ffeaaa;background:#2a2640c9}
+#actions #command i{position:absolute;inset:0;border-radius:100%;background:radial-gradient(circle at 50% 24%,#f7efb7c7,#764d9a66);background-size:cover}
+#command b{position:relative;font:bold 25px Georgia;text-shadow:var(--shadow)}
+#actions #command.wait i{filter:grayscale(.5) brightness(.53)}
+#chain{position:absolute;display:flex;gap:.39em;top:-.42em;left:50%;transform:translateX(-50%)}
+#chain i{width:.96em;height:.96em;transform:rotate(45deg);background:#392e5a;border:1px solid #fff1b6}
+#chain i:nth-child(2){margin-top:-.31em}
+#chain i.on{background:#94faff;box-shadow:0 0 9px #7cd4ff}
+#tame{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font:700 16px var(--serif);letter-spacing:.1em;padding:11px 22px;border:1px solid #fff0bd;background:linear-gradient(135deg,#1d3d4df7,#194658ea);color:var(--gold);box-shadow:0 0 0 3px #2039498c,0 2px 13px #12283dbd;border-radius:40px;white-space:nowrap}
+#tame svg{width:1.4em;height:1.4em}
+#hud.fighting #tip,#hud.fighting #target,#hud.invite #tip,#hud.invite #target{display:none}
+#hud.fighting #notice{top:16%}
+#panel.guide{width:min(792px,94vw);max-height:94dvh}
+.guide header{background:#203b53;position:sticky;top:-22px;z-index:3;padding:5px 6px 8px 0}
+.flock-help{font-size:14px;padding:0 3px;margin:0 0 10px;color:#f4f1df}
+.roster{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.species{padding:13px 14px;border:1px solid #9aafbf4f;border-radius:7px;background:linear-gradient(132deg,#233954,#15293d);display:flex;flex-direction:column}
+.species.current{border-color:#efd08f;background:linear-gradient(132deg,#394863,#1e3953)}
+.species .identity{display:flex;gap:13px;align-items:center}
+.species img{width:68px;height:68px;border:1.5px solid var(--tone);border-radius:50%;background:radial-gradient(ellipse at top,#d8deec7d,#6254857a);box-shadow:0 0 0 3px #0b20385c}
+.species h3{font:700 19px var(--serif);color:var(--ivory);margin:2px 0}
+.species b{font:600 12px "Yu Gothic",sans-serif;color:var(--tone)}
+.species small{color:#d7dde4;line-height:1.6;font-size:12px}
+.species p{margin:8px 0;color:#d5e7eb;font-size:13px;line-height:1.6;flex:auto}
+.species p strong{display:block;color:var(--tone);margin:3px 0}
+.species button{justify-content:center;font:600 13px "Yu Gothic",sans-serif;margin:4px 0 0;padding:8px 5px;border-radius:3px}
+.species .act{display:flex;gap:6px}
+.species .join{background:#ffdda5;color:#25334a}
+.species .rest{color:#ffe59f;border-color:#f3d694}
+@media(pointer:coarse),(max-width:740px){
+ #actions{font-size:7.95px;bottom:8px;right:4px}
+ #actions button{width:6.75em;height:6.75em}
+ #actions #jump{bottom:9.6em}
+ #opponent{top:0;width:193px}#opponent strong{font-size:14px;letter-spacing:.018em}#opponent small{font-size:11px;white-space:nowrap}
+ #opponent .bar{height:7px;margin:4px 14px}
+ #tame kbd{display:none}
+ #tame{font-size:14px;padding:10px 17px;bottom:21%}
+ #tip{bottom:48px}
+ #health{height:6px;margin-top:3px}#vital{height:4px;margin-top:2px}
+ #command b{font-size:20px}
+}
+@media(max-width:1000px){
+ #hud.fighting #quest{visibility:hidden}
+}
+@media(max-width:740px){
+ #actions{font-size:7.1px}
+ #opponent{top:6px}
+ #tame{bottom:21%}
+ .roster{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+ #actions{font-size:7.25px;right:1px;bottom:36px}
+ #actions #dash{bottom:0;right:11.35em}
+ #actions #jump{bottom:10.15em;right:0}
+ #actions #strike{bottom:.52em;right:1em}
+ #actions #command{bottom:10.15em;right:10.72em}
+ #tame{bottom:max(183px,24%);padding:11px 15px}
+ #opponent{top:68px;width:53%;left:65%}
+ #hud.fighting #notice{top:29%}
+ #tip{bottom:180px}
+ #notice{white-space:normal;width:92%;font-size:12px}
+}
+@media(max-width:390px){
+ #actions{font-size:6.9px}
+ #actions #dash{right:10.8em}
+ .guide .species{padding:11px}
+}
+@media(max-width:358px),(max-height:340px){
+ #actions{font-size:6.6px}
+ nav{gap:5px}
+ #stick{left:0;width:84px;height:84px}
+ #opponent strong{font-size:12px}
+ #panel.guide{padding:14px 16px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #tip{font-size:11px;bottom:46px}
+ #opponent{max-width:28vw}
+ #panel.guide{width:94vw;max-width:830px;padding:10px 16px 16px}
+ .guide header{top:-10px;padding:3px 5px 5px}
+ .guide header h2{font-size:18px}
+ .guide #content{padding-top:5px}
+ .guide #content>small{float:right;padding:3px 4px 0 13px}
+ .flock-help{font-size:12px;line-height:1.5;margin:3px 0 9px}
+ .roster{grid-template-columns:1fr 1fr;gap:7px;clear:both}
+ .species{padding:8px 10px}
+ .species h3{font-size:16px;margin:1px 0}
+ .species img{width:53px;height:53px}
+ .species p{margin:3px 0;font-size:12px;line-height:1.45}
+ .species p strong{margin:2px 0}
+ .species button{padding:7px 4px}
+ #hud.fighting #notice{top:20%}
+ #tame{bottom:16%}
+}
+@media(max-width:720px) and (orientation:landscape){
+ #opponent strong{font-size:12px}
+ #opponent{max-width:26vw}
+ #hud.fighting #notice{top:24%;font-size:12px}
+}
+@media(max-width:620px) and (orientation:landscape){
+ #actions{bottom:3px}
+ #opponent{top:0;left:47%}
+ #tame{bottom:17%}
+ #tip{bottom:48px}
+ #hud.fighting nav{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){#opponent .bar span{transition:none}}

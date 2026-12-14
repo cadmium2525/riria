@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#152d43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23132f45' stroke='%23ffdf8e' stroke-width='2'/%3E%3Cpath fill='%23ffdf8e' d='M24 3L30 18L43 24L30 30L24 45L18 30L5 24L18 18Z'/%3E%3Cpath fill='%2341bfae' d='M24 14L29 24L24 34L19 24Z'/%3E%3C/svg%3E">
 <title>空の残響 ─ 廃都エリシア</title>
-<link rel="stylesheet" href="./style.css?v=a4de5427e72f">
+<link rel="stylesheet" href="./style.css?v=ef738d1c2e45">
 </head>
 <body>
 <canvas id="view" aria-label="廃都エリシアの3D探索"></canvas>
@@ -15,19 +15,26 @@
  <button id="map" aria-label="都市地図を開く" title="都市地図 (M)"><canvas width="330" height="330" id="mini"></canvas><b>N</b><i>M</i></button>
  <button id="quest" title="探索手帳 (J)"><strong id="area"></strong><span><svg><use href="#crystal"/></svg><span id="task">星の残響を集める</span><em id="count"></em></span></button>
  <nav>
+   <button id="bestiary" aria-label="星獣手帳" title="星獣手帳 (B)"><svg><use href="#paw"/></svg></button>
    <button id="journal" aria-label="探索手帳" title="探索手帳 (J)"><svg><use href="#book"/></svg><b id="new" hidden></b></button>
    <button id="audio" aria-label="サウンド" title="サウンド"><svg><use id="volume" href="#music"/></svg></button>
    <button id="settings" aria-label="設定と操作方法" title="設定と操作方法 (Esc)"><svg><use href="#gear"/></svg></button>
  </nav>
- <button id="hero" title="リリアの鑑賞 (P)" aria-label="リリアの鑑賞"><span class="portrait"></span><span><strong>リリア <svg><use href="#crystal"/></svg></strong><span id="vital"><span></span></span></span></button>
+ <button id="hero" title="リリアの鑑賞 (P)" aria-label="リリアの鑑賞"><span class="portrait"></span><span><strong>リリア <svg><use href="#crystal"/></svg></strong><span id="health" aria-label="体力"><span></span></span><span id="vital" aria-label="スタミナ"><span></span></span></span></button>
  <div id="stick"><div></div></div>
+ <div id="combatNumbers" aria-hidden="true"></div>
+ <div id="damageShade" aria-hidden="true"></div>
+ <div id="opponent" hidden><strong></strong><div class="bar"><span></span></div><small></small></div>
  <div id="actions">
+  <button id="command" hidden aria-label="仲間の技"><i></i><b></b><kbd>Q</kbd></button>
+  <button id="strike" title="星剣　長押しで連撃 (K)" aria-label="攻撃　長押しで雷の連撃"><svg><use href="#sabre"/></svg><span id="chain"><i></i><i></i><i></i></span><kbd>K</kbd></button>
   <button id="dash" title="ダッシュ"><svg><use href="#run"/></svg><kbd>Shift</kbd></button>
   <button id="jump" title="ジャンプ・滑空"><svg><use id="air" href="#leap"/></svg><kbd>Space</kbd></button>
  </div>
  <div id="tip"></div>
  <div id="target"><svg><use href="#pin"/></svg><span></span></div>
  <button id="use" hidden><kbd>F</kbd><svg><use href="#crystal"/></svg>残響に触れる</button>
+ <button id="tame" hidden aria-label="テイムする"><kbd>F</kbd><svg><use href="#paw"/></svg><strong>テイム</strong></button>
  <div id="notice" role="status" hidden></div>
 </main>
 <aside id="studio" hidden aria-label="リリアの鑑賞">
@@ -59,6 +66,7 @@
     <button data-act="turn" aria-pressed="false">ターン</button>
     <button data-act="run" aria-pressed="false">走る</button>
     <button data-act="fly" aria-pressed="false">滑空</button>
+    <button data-act="spell" aria-pressed="false" title="星剣の連撃と雷魔法をスロー再生">星剣</button>
    </div>
  </div>
  <div id="orbitHint"><svg viewBox="0 0 32 32"><path d="M12 22C5 21 2 18 2 15s6-6 14-6 14 3 14 6-4 6-12 7m5-5-5 5 5 4"/></svg>ドラッグで回転</div>
@@ -70,6 +78,8 @@
 <div id="loading"><small>ELYSIA</small><h1>空の残響</h1><span>廃都の記憶を読み込み中</span></div>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
 <defs>
+ <symbol id="paw" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M6 29C5 25 9 23 12 20Q20 10 28 20C31 23 35 25 34 29Q33 35 26 33Q20 30 14 33Q7 35 6 29M5 10l3 3-1-8 5 6m23-1-3 3 1-8-5 6"/><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="3.6" ry="5.3" transform="rotate(-24 6 17)"/><ellipse cx="15" cy="9" rx="3.8" ry="5.6" transform="rotate(-10 15 9)"/><ellipse cx="25" cy="9" rx="3.8" ry="5.6" transform="rotate(10 25 9)"/><ellipse cx="34" cy="17" rx="3.6" ry="5.3" transform="rotate(24 34 17)"/></g><path d="M20 19l1.8 4.2L26 25l-4.2 1.5L20 30l-1.5-3.5L14 25l4.5-1.8Z" stroke="none" fill="#33416a"/></symbol>
+ <symbol id="sabre" viewBox="0 0 56 56"><path d="m17 34 2-7L41 6l10-2-3 11-21 21-6 1Z" fill="currentColor"/><path d="m21 34 24-23" stroke="#7771b9" stroke-width="2"/><path d="m8 29 10 6 5 3 6 10-12-6L5 48l9-11Z" fill="currentColor"/><path d="m12 27 5 9 10 4M7 50l13-13" stroke-width="4"/><path d="m9 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm33 20 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" stroke="none" fill="#ffde83"/></symbol>
  <symbol id="crystal" viewBox="0 0 32 32"><path d="M16 1 28 16 16 31 4 16Z M16 7 22 16 16 25 10 16Z" fill-rule="evenodd" fill="currentColor" stroke="none"/><path d="M1 16 13 13 16 5 19 13 31 16 19 19 16 27 13 19Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="pin" viewBox="0 0 38 46"><path d="m19 2 16 17-16 20L3 19Z" fill="#61411cab" stroke="#fff5c1" stroke-width="1.7"/><path d="m19 6 4 10 9 3-9 3-4 12-4-12-9-3 9-3Z" fill="#ffdf74" stroke="none"/><path d="m14 39 5 5 5-5" stroke="#fff5b4" stroke-width="2"/></symbol>
  <symbol id="book" viewBox="0 0 32 32"><path d="m6 5 18-2a2 2 0 0 1 2 2v19H9a3 3 0 0 0 0 6h17v-6M6 27V5M10 5v18M10 27h15"/><path d="m18 7 2.2 4.7 3.8 1.8-3.8 1.6L18 20l-2.2-4.9-3.8-1.6 3.8-1.8Z" fill="currentColor" stroke="none"/></symbol>
@@ -81,5 +91,5 @@
  <symbol id="wings" viewBox="0 0 48 48"><path d="M24 39C19 12 7 22 2 9c-1 10 4 15 10 16l-5 1c3 4 7 6 12 6l-5 2 10 5c5-27 17-17 22-30 1 10-4 15-10 16l5 1c-3 4-7 6-12 6l5 2Z" fill="currentColor"/></symbol>
  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 7 19 19 8 24 13 13Z"/><path d="m23 7-4 12-6-6Z" fill="currentColor"/></symbol>
 </defs></svg>
-<script src="./game.min.js?v=b0fc3b29e180" defer></script>
+<script src="./game.min.js?v=211224399aa6" defer></script>
 </body></html>
