@@ -255,9 +255,9 @@ section canvas{width:min(100%,52vh);aspect-ratio:1;display:block;margin:auto;bor
  #actions #command{bottom:10.15em;right:10.72em}
  #tame{bottom:max(183px,24%);padding:11px 15px}
  #opponent{top:68px;width:53%;left:65%}
- #hud.fighting #notice{top:29%}
+ #hud.fighting #notice{top:20%}
  #tip{bottom:180px}
- #notice{white-space:normal;width:92%;font-size:12px}
+ #notice{white-space:normal;justify-content:center;width:92%;font-size:12px}
 }
 @media(max-width:390px){
  #actions{font-size:6.9px}
@@ -270,6 +270,9 @@ section canvas{width:min(100%,52vh);aspect-ratio:1;display:block;margin:auto;bor
  #stick{left:0;width:84px;height:84px}
  #opponent strong{font-size:12px}
  #panel.guide{padding:14px 16px}
+}
+@media(max-height:680px) and (orientation:portrait){
+ #hud.fighting #notice{top:139px;padding-block:6px}
 }
 @media(max-height:480px) and (orientation:landscape){
  #tip{font-size:11px;bottom:46px}
