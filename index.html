@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#152d43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23132f45' stroke='%23ffdf8e' stroke-width='2'/%3E%3Cpath fill='%23ffdf8e' d='M24 3L30 18L43 24L30 30L24 45L18 30L5 24L18 18Z'/%3E%3Cpath fill='%2341bfae' d='M24 14L29 24L24 34L19 24Z'/%3E%3C/svg%3E">
 <title>空の残響 ─ 廃都エリシア</title>
-<link rel="stylesheet" href="./style.css?v=a4582f05a934">
+<link rel="stylesheet" href="./style.css?v=d92785278335">
 </head>
 <body>
 <canvas id="view" aria-label="廃都エリシアの3D探索"></canvas>
 <div id="shade"></div>
 <main id="hud" hidden>
- <button id="map" aria-label="都市地図を開く" title="都市地図 (M)"><canvas width="330" height="330" id="mini"></canvas><b>N</b><i>M</i></button>
+ <button id="map" aria-label="星渡りの海図を開く" title="星渡りの海図 (M)"><canvas width="330" height="330" id="mini"></canvas><b>N</b><i>M</i></button>
  <button id="quest" title="探索手帳 (J)"><strong id="area"></strong><span><svg><use href="#crystal"/></svg><span id="task">星の残響を集める</span><em id="count"></em></span></button>
  <nav>
    <button id="bestiary" aria-label="星獣手帳" title="星獣手帳 (B)"><svg><use href="#paw"/></svg></button>
@@ -86,7 +86,7 @@
  <header><svg><use id="panelIcon" href="#book"/></svg><h2></h2><button id="close" aria-label="閉じる">×</button></header>
  <section id="content"></section>
 </dialog>
-<div id="loading"><small>ELYSIA</small><h1>空の残響</h1><span>廃都の記憶を読み込み中</span></div>
+<div id="loading"><small>ELYSIA</small><h1>空の残響</h1><span role="status">廃都の記憶を読み込み中</span><button id="retry" hidden>再読み込み</button></div>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
 <defs>
  <symbol id="paw" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M6 29C5 25 9 23 12 20Q20 10 28 20C31 23 35 25 34 29Q33 35 26 33Q20 30 14 33Q7 35 6 29M5 10l3 3-1-8 5 6m23-1-3 3 1-8-5 6"/><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="3.6" ry="5.3" transform="rotate(-24 6 17)"/><ellipse cx="15" cy="9" rx="3.8" ry="5.6" transform="rotate(-10 15 9)"/><ellipse cx="25" cy="9" rx="3.8" ry="5.6" transform="rotate(10 25 9)"/><ellipse cx="34" cy="17" rx="3.6" ry="5.3" transform="rotate(24 34 17)"/></g><path d="M20 19l1.8 4.2L26 25l-4.2 1.5L20 30l-1.5-3.5L14 25l4.5-1.8Z" stroke="none" fill="#33416a"/></symbol>
@@ -102,5 +102,5 @@
  <symbol id="wings" viewBox="0 0 48 48"><path d="M24 39C19 12 7 22 2 9c-1 10 4 15 10 16l-5 1c3 4 7 6 12 6l-5 2 10 5c5-27 17-17 22-30 1 10-4 15-10 16l5 1c-3 4-7 6-12 6l5 2Z" fill="currentColor"/></symbol>
  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 7 19 19 8 24 13 13Z"/><path d="m23 7-4 12-6-6Z" fill="currentColor"/></symbol>
 </defs></svg>
-<script src="./game.min.js?v=3c01cc64eed2" defer></script>
+<script src="./game.min.js?v=6784b637fa53" defer></script>
 </body></html>
