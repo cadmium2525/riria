@@ -10,3 +10,8 @@ https://github.com/dimforge/rapier.js
 BGM「Noon in Elysia」および効果音は cadmium2525/mp4mp3 の「かなでる」で制作。
 https://github.com/cadmium2525/mp4mp3
 公開版に同ツールのコードは含まれません。
+
+歩行と小走りの参考資料　なべさん（@nabe_ai_dev_pt）
+https://x.com/nabe_ai_dev_pt/status/2134499594671366246
+Gait Motion — MIT, see gait-motion.txt
+https://github.com/na-bey/gait-motion

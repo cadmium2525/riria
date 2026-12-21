@@ -160,6 +160,18 @@ nav button{width:39px;height:39px}
 
 /* The two plates use matching fields of view, with a paper-white backdrop. */
 #compareArt{display:flex;justify-content:center;border-radius:26px;padding:0 17px;gap:8px;font-size:14px;letter-spacing:.09em;width:auto}
+#tempo{position:absolute;top:calc(max(4vh,env(safe-area-inset-top),18px) + clamp(73px,6vw,100px));left:var(--pad);display:flex;align-items:center;border:1px solid var(--rim);border-radius:28px;padding:4px 6px 4px 14px;gap:10px;min-height:40px;background:#0c213ef0;font-size:14px;letter-spacing:.05em}
+#rate{font:600 14px Georgia,serif;letter-spacing:.02em;padding:6px 11px;min-width:54px;background:#eed7aa;color:#192b46;text-shadow:none;border-radius:22px}
+#tempo:hover #rate{background:#fff0cc}
+.comparing #tempo,#tempo[hidden]{display:none}
+@media(max-width:835px){#scenes button{min-width:0;padding-inline:clamp(6px,1.45vw,13px)}}
+@media(max-width:580px),(max-height:540px){
+ #tempo{top:calc(max(12px,env(safe-area-inset-top)) + 54px);font-size:12px;min-height:34px;gap:6px;padding:3px 4px 3px 9px}
+ #rate{min-width:43px;padding:5px 6px;font-size:12px}
+}
+@media(max-width:461px){#scenes button{padding:0}}
+@media(max-width:350px){#scenes button{font-size:11px}}
+@media(max-width:400px) and (min-height:540px){#tempo{top:auto;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 54px)}}
 #compareArt svg{width:20px}
 .comparing #shade,.comparing #stageControls{display:none}
 #sheets{position:absolute;inset:0}
