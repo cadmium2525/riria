@@ -413,7 +413,7 @@ nav button{width:39px;height:39px}
 .seaMenu{display:flex;flex-direction:column;gap:14px;min-width:0}
 .seaMenu button,.seaMenu select{margin:0;border-radius:3px;font-size:15px;line-height:1.38;justify-content:center;min-height:44px;min-width:0}
 .seaTabs,.seaActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seaTabs{gap:0;border:1px solid #f8df9554;border-radius:24px;padding:3px}
+.seaTabs{grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #f8df9554;border-radius:24px;padding:3px}
 .seaTabs button{border-radius:22px;min-height:33px;background:none;border:0}
 .seaTabs [aria-pressed=true],.seaTabs [aria-pressed=true]:hover,#goPin,#toJournal{background:linear-gradient(100deg,#f4d595,#ffebbc);color:#16334a;font-weight:700}
 .seaMenu small{font:600 15px/1.4 var(--serif);letter-spacing:.08em;color:#ffda92}
@@ -471,4 +471,175 @@ nav button{width:39px;height:39px}
  .seaMenu p{font-size:12px;margin:0 0 3px}
  .seaMenu button,.seaMenu #whereTo{min-height:35px}
  .seaMenu #goHome,.seaMenu .seaTabs button{min-height:29px}
+}
+
+/* Travelling journal, field dialogue and the four outer routes */
+#journeyClock{position:absolute;left:calc(var(--map)*.5);top:calc(var(--map) + 13px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;font:700 14px Georgia;letter-spacing:.065em;color:var(--ivory);text-shadow:var(--shadow);padding:3px 15px;background:linear-gradient(90deg,transparent,#172e4499 20% 80%,transparent)}
+#journeyClock svg{color:var(--gold);width:1.24em;height:1.24em;filter:drop-shadow(0 1px 1px #362020)}
+#arrive{position:absolute;top:17%;left:50%;transform:translateX(-50%);text-shadow:var(--shadow);text-align:center;animation:arrival 3s ease-in-out both;white-space:nowrap;pointer-events:none}
+#arrive strong{display:block;font:700 clamp(22px,2vw,34px) var(--serif);letter-spacing:.22em;padding:0 .7em .26em .92em;color:var(--ivory)}
+#arrive small{font:700 14px var(--serif);letter-spacing:.28em;color:#ffe5ae;background:linear-gradient(90deg,transparent,#162a43b8 24% 76%,transparent);display:block;padding:6px 28px 7px;border-top:1px solid;border-image:linear-gradient(90deg,transparent,#ffdfa6,transparent) 1}
+#arrive i{display:block;position:absolute;left:calc(50% - 4px);top:-13px;width:9px;height:9px;transform:rotate(45deg);background:#ffeaae;outline:1px solid #ffe9ba;outline-offset:3px;box-shadow:0 0 10px #75461f}
+@keyframes arrival{0%,100%{opacity:0}17%,78%{opacity:1}}
+#remedy{position:absolute;bottom:91px;left:6px;width:50px;height:50px;border:1px solid #fdf2ce;border-radius:100%;background:radial-gradient(ellipse at 50% 20%,#30968e,#19394aed);box-shadow:0 2px 10px #132b3db8,inset 0 1px 8px #9bdfbf;display:grid;place-items:center}
+#remedy strong{position:absolute;font:700 15px Georgia;right:-2px;bottom:2px;text-shadow:var(--shadow);padding:1px 3px;background:#193448e6;border-radius:6px;color:#ffdf96}
+#remedy kbd{position:absolute;left:100%;bottom:20%}
+#remedy:disabled{filter:saturate(.3)}
+#panel.trip{width:min(900px,95vw);max-height:94dvh;padding:20px 26px 27px;background:radial-gradient(ellipse at 84% 0,#284e62,#19364b 54%,#112a40)}
+.trip #content{display:grid;grid-template-columns:1fr auto;gap:15px 8px}
+.trip .chapter{align-self:center;white-space:nowrap;letter-spacing:.04em;color:#d3e5e8;font-size:13px}
+.tripTabs{display:flex;align-items:stretch;gap:4px}
+.tripTabs button,.dayCycle button{width:auto;min-width:78px;justify-content:center;margin:0;padding:6px 14px;letter-spacing:.12em;border-radius:3px}
+.tripTabs button{border-color:transparent;background:none;font:700 16px var(--serif);padding:9px 16px}
+.tripTabs button[aria-pressed=true],.tripFoot .primary{color:#142e46;background:linear-gradient(115deg,#f5d38e,#fff0c2);border-color:#ffeabb;font-weight:700}
+.tripBody{grid-column:1/-1;display:grid;grid-template-columns:minmax(215px,.85fr) minmax(280px,1.45fr);gap:22px}
+.tripIndex{overflow:auto;overscroll-behavior:contain;max-height:min(445px,60dvh);padding:2px 6px 4px 0;touch-action:pan-y;scrollbar-color:#dbba80 #143549;scrollbar-width:thin}
+.tripIndex button{padding:13px 11px;border:0;border-bottom:1px solid #e2c69433;background:transparent;margin:0;gap:11px;min-height:52px;font-size:14px}
+.tripIndex button strong{line-height:1.46}
+.tripIndex svg{width:19px;height:19px;color:#95ccd2}
+.tripIndex button span{white-space:nowrap;color:#9ceacf;font-size:12px}
+.tripIndex button[aria-pressed=true]{background:linear-gradient(90deg,#ffecac2e,#e3b76b0a);color:#ffe39f;box-shadow:inset 3px 0 0 #f3cf84}
+.tripIndex button[aria-pressed=true] svg{color:var(--gold)}
+#tripDetail,#bench{display:flex;flex-direction:column;min-width:0;line-height:1.8}
+.tripImage{position:relative}
+.tripImage canvas{width:100%;height:auto;aspect-ratio:79/24;object-fit:cover;border-color:#dbc38c8a}
+.tripImage span{position:absolute;left:14px;bottom:9px;color:#fff7cf;text-shadow:var(--shadow);font:700 16px var(--serif);letter-spacing:.14em}
+.trip h3{display:flex;align-items:center;justify-content:space-between;color:#ffe1a3;margin:14px 0 2px;font-size:21px}
+.trip h3 small{font:600 13px sans-serif;color:#9fe6dd;letter-spacing:.03em}
+.trip p{color:#ebf5f4;font-size:15px;line-height:1.85;margin:.6em 0}
+.tripPrize{color:#ffdf94;font-size:13px;padding:7px 0 14px}
+.tripFoot,.dayCycle,.sealList{display:flex;gap:9px;align-items:center}
+.tripFoot{margin-top:auto;padding-top:12px}
+.tripFoot button,.dayCycle button{border-radius:3px;margin:0;min-height:40px;justify-content:center}
+.tripFoot button{flex:1}
+.tripFoot button:disabled{color:#b1bcc0;border-color:#6886997a;background:#172e4278;filter:none;cursor:default}
+#panel.chat{width:min(680px,93vw);max-height:87dvh;margin:auto auto max(4vh,env(safe-area-inset-bottom)) auto;background:linear-gradient(113deg,#142d43f5,#1e3b4ef5);padding:17px 23px 23px}
+#panel.chat::backdrop{background:linear-gradient(0deg,#0b1e35a6,transparent 78%);backdrop-filter:none}
+#panel.chat header{border:0;padding-bottom:0}
+#panel.chat h2{font-size:20px}
+.chat #content{padding-top:0}
+.chat p{font:600 16px/1.91 var(--serif);letter-spacing:.042em;margin:8px 0 12px}
+.chat .dayCycle button{flex:1;padding-inline:4px}
+.sealList{justify-content:space-around;margin:4px 0 9px;color:#bccbce}
+.sealList span{display:flex;align-items:center;gap:5px;font:600 13px var(--serif)}
+.sealList svg{width:15px;height:15px;opacity:.5}
+.sealList .unlocked,.sealList .unlocked svg{color:var(--gold);opacity:1}
+.stores{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stores>div{display:flex;align-items:center;gap:6px;color:#d2e5ec;background:#081e3345;box-shadow:inset 0 -1px #dce6e52e;padding:7px 11px}
+.stores svg{width:18px;height:20px;color:#89f3fc}
+.stores [data-stock="1"] svg{color:#ff9c6a}
+.stores [data-stock="2"] svg{color:#ffbef2}
+.stores [data-stock="3"] svg{color:#ffdc79}
+.stores strong{font:700 18px Georgia;letter-spacing:.05em;color:#fff3cc;margin-left:auto}
+.gearSigil{color:#ffe191;position:relative;display:grid;place-items:center;height:98px;background:radial-gradient(ellipse at center,#39798791,transparent 72%)}
+.gearSigil:before,.gearSigil:after{content:"";position:absolute;width:60px;height:60px;transform:rotate(45deg);border:1px solid #e8d79d75}
+.gearSigil:after{width:94px;height:94px;border-radius:100%;border-color:#e8d79d3b}
+.gearSigil svg{width:46px;height:46px}
+@media(pointer:coarse),(max-width:740px){
+ #remedy kbd{display:none}
+ #remedy{left:calc(50% - 113px);width:43px;height:43px;bottom:-2px}
+ #journeyClock{font-size:12px;top:calc(var(--map) + 9px)}
+ #hud.fighting #dash:after{content:"回避";font-size:10px;position:absolute;bottom:-5px;letter-spacing:.08em;background:#182e42dc;color:#ffdf8d;border-radius:6px;padding:0 4px}
+ #arrive{top:28%}
+ nav{gap:6px}
+ #panel.trip,#panel.chat{padding:12px 17px 17px}
+ .trip h2{font-size:18px}
+ .tripIndex button{font-size:13px}
+ .trip h3{font-size:17px}
+ .trip p,.chat p{font-size:14px;line-height:1.66}
+ .trip .tripPrize{padding:4px 0 9px;font-size:12px}
+ .trip #content{gap:9px}
+ .tripBody{gap:14px}
+ .tripTabs button{min-width:58px;font-size:14px;padding:7px 10px}
+ .trip .chapter{font-size:11px}
+}
+@media(max-width:580px){
+ #journeyClock{top:53px;left:auto;transform:none;right:0}
+ #hud.fighting #journeyClock{visibility:hidden}
+ #arrive{top:26%}
+ #panel.trip{padding:11px 14px 17px}
+ .trip #content{display:block;padding-top:7px}
+ .tripTabs{justify-content:space-evenly}
+ .tripTabs button{flex:1}
+ .trip .chapter{margin:6px 0;text-align:right}
+ .tripBody{display:flex;flex-direction:column;gap:8px}
+ .tripIndex{max-height:clamp(88px,22dvh,189px);padding:0 3px 2px 0}
+ .tripIndex button{min-height:41px;padding:8px 10px}
+ .tripImage canvas{height:min(22vw,14dvh)}
+ .tripImage span{font-size:13px}
+ .tripFoot,.dayCycle{gap:5px}
+ .tripFoot button,.dayCycle button{min-width:0;padding:6px;font-size:13px}
+ .dayCycle button{font-size:12px}
+ .stores{gap:2px}
+ .stores>div{font-size:12px;gap:3px;padding:5px 4px}
+ .stores strong{font-size:14px;letter-spacing:0}
+ .stores svg{width:11px}
+ .gearSigil{height:60px}
+ .gearSigil:before{width:39px;height:39px}
+ .gearSigil:after{width:57px;height:57px}
+ .gearSigil svg{width:28px;height:28px}
+ .trip h3{margin-top:6px}
+ .sealList span{font-size:12px;gap:2px}
+ #use{bottom:max(183px,24%);white-space:nowrap}
+ #remedy{bottom:0;width:37px;height:37px}
+}
+@media(max-width:360px){
+ nav button{width:34px;height:34px}
+ nav{gap:4px}
+ #journeyClock{top:43px}
+ .tripIndex button{min-height:38px;padding:6px}
+ .tripImage{display:none}
+}
+@media(orientation:landscape) and (max-height:545px){
+ #panel.trip,#panel.chat{max-height:97dvh;padding:9px 16px 14px}
+ .trip header,.chat header{padding-bottom:3px;height:32px}
+ .trip #content{gap:6px;padding-top:5px}
+ .tripIndex{max-height:calc(93dvh - 102px)}
+ .tripBody{gap:13px;grid-template-columns:38% 1fr}
+ .tripIndex button{min-height:36px;padding:7px 10px;font-size:13px}
+ .tripImage canvas{height:17dvh}
+ .tripImage span{font-size:12px;bottom:4px}
+ .trip h3{font-size:16px;margin-top:4px}
+ .trip p,.chat p{font-size:13px;line-height:1.5;margin:5px 0}
+ .trip .tripPrize{padding:2px 0;font-size:12px}
+ .trip .tripFoot{padding-top:5px}
+ .tripFoot button,.dayCycle button{font-size:13px;min-height:34px;padding:5px}
+ .tripTabs button{font-size:13px;padding:6px}
+ .stores>div{padding:2px 6px;font-size:12px}
+ .stores strong{font-size:14px}
+ .gearSigil{display:none}
+ .stores+.tripBody .tripIndex{max-height:calc(93dvh - 137px)}
+ #panel.chat{margin-bottom:3vh}
+}
+@media(orientation:landscape) and (max-width:750px){
+ #remedy{bottom:44px;left:calc(50% - 27px)}
+ nav{gap:5px}
+ nav button{width:34px;height:34px}
+ #quest>span{white-space:nowrap}
+ #hud.fighting #opponent{left:44%}
+}
+
+body:has(#panel.chat[open]) #hud{visibility:hidden}
+@media(orientation:landscape) and (max-height:545px){
+ #panel.trip .tripBody{display:grid;grid-template-columns:38% minmax(0,1fr);gap:12px}
+ #panel.trip #content{display:grid}
+ .trip .chapter{margin:0}
+ .tripIndex{min-width:0}
+ .tripIndex button{gap:6px;padding:5px 6px}
+ .tripIndex button strong{font-size:12px}
+ .tripIndex button span{font-size:11px}
+ .trip .tripFoot{padding-top:3px}
+ .tripImage canvas{height:min(16dvh,72px)}
+}
+@media(orientation:landscape) and (max-height:352px){
+ .tripImage,.tripIndex button svg{display:none}
+ .trip h3{margin-top:0}
+ .trip .stores{gap:4px}
+ .trip .tripPrize,.trip p{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:650px){
+ .gearSigil{display:none}
+ .trip p{margin:3px 0}
+ .tripFoot{padding-top:6px}
+ .stores+.tripBody .tripIndex{max-height:19dvh}
 }

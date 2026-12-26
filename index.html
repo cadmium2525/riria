@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#152d43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23132f45' stroke='%23ffdf8e' stroke-width='2'/%3E%3Cpath fill='%23ffdf8e' d='M24 3L30 18L43 24L30 30L24 45L18 30L5 24L18 18Z'/%3E%3Cpath fill='%2341bfae' d='M24 14L29 24L24 34L19 24Z'/%3E%3C/svg%3E">
 <title>空の残響 ─ 廃都エリシア</title>
-<link rel="stylesheet" href="./style.css?v=06d482d8e646">
+<link rel="stylesheet" href="./style.css?v=ac829adc67f6">
 </head>
 <body>
 <canvas id="view" aria-label="廃都エリシアの3D探索"></canvas>
@@ -15,12 +15,16 @@
  <button id="map" aria-label="星渡りの海図を開く" title="星渡りの海図 (M)"><canvas width="330" height="330" id="mini"></canvas><b>N</b><i>M</i></button>
  <button id="quest" title="探索手帳 (J)"><strong id="area"></strong><span><svg><use href="#crystal"/></svg><span id="task">星の残響を集める</span><em id="count"></em></span></button>
  <nav>
+   <button id="journey" aria-label="旅の記録と旅支度" title="旅の記録と旅支度 (L)"><svg><use href="#satchel"/></svg><b id="rewardReady" hidden></b></button>
    <button id="bestiary" aria-label="星獣手帳" title="星獣手帳 (B)"><svg><use href="#paw"/></svg></button>
    <button id="journal" aria-label="探索手帳" title="探索手帳 (J)"><svg><use href="#book"/></svg><b id="new" hidden></b></button>
    <button id="audio" aria-label="サウンド" title="サウンド"><svg><use id="volume" href="#music"/></svg></button>
    <button id="settings" aria-label="設定と操作方法" title="設定と操作方法 (Esc)"><svg><use href="#gear"/></svg></button>
  </nav>
  <button id="hero" title="リリアの鑑賞 (P)" aria-label="リリアの鑑賞"><span class="portrait"></span><span><strong>リリア <svg><use href="#crystal"/></svg></strong><span id="health" aria-label="体力"><span></span></span><span id="vital" aria-label="スタミナ"><span></span></span></span></button>
+ <button hidden id="remedy" title="月露の薬 (H)" aria-label="月露の薬で回復"><svg><use href="#tonic"/></svg><strong>2</strong><kbd>H</kbd></button>
+ <div id="journeyClock"><svg><use href="#dayIcon"/></svg><time></time></div>
+ <div id="arrive" hidden><i></i><strong></strong><small></small></div>
  <div id="stick"><div></div></div>
  <div id="combatNumbers" aria-hidden="true"></div>
  <div id="damageShade" aria-hidden="true"></div>
@@ -98,11 +102,15 @@
  <symbol id="book" viewBox="0 0 32 32"><path d="m6 5 18-2a2 2 0 0 1 2 2v19H9a3 3 0 0 0 0 6h17v-6M6 27V5M10 5v18M10 27h15"/><path d="m18 7 2.2 4.7 3.8 1.8-3.8 1.6L18 20l-2.2-4.9-3.8-1.6 3.8-1.8Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="music" viewBox="0 0 32 32"><path d="M12 23V8l15-4v16M12 12l15-4" stroke-width="2.7"/><g fill="currentColor"><ellipse cx="8" cy="24" rx="4.3" ry="3.1" transform="rotate(-25 8 24)"/><ellipse cx="23" cy="21" rx="4.3" ry="3.1" transform="rotate(-25 23 21)"/></g></symbol>
  <symbol id="muted" viewBox="0 0 32 32"><path d="m4 4 24 24M12 23V13m0-6 15-3v16M12 12l15-4" stroke-width="2.5"/><circle cx="8" cy="24" r="3.3" fill="currentColor"/></symbol>
+ <symbol id="satchel" viewBox="0 0 32 32"><path d="M11 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M5 16v10q0 2 2 2h18q2 0 2-2V16M4 9q12-3 24 0v7l-9 3M13 19l-9-3V9"/><path fill="currentColor" stroke="none" d="m16 11 4 7-4 6-4-6Z"/><path d="M8 8v5m16-5v5"/></symbol>
+ <symbol id="tonic" viewBox="0 0 32 32"><path d="M11 4h10v4H11zm1 4v4a9 9 0 1 0 8 0V8M8 19q4-3 8 0t8 0"/><path d="M12 23h8m-4-4v8"/></symbol>
+ <symbol id="dayIcon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.8"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></symbol>
+ <symbol id="moonIcon" viewBox="0 0 32 32"><path d="M26 21A12 12 0 0 1 12 5a12.2 12.2 0 1 0 14 16Z"/><path fill="currentColor" stroke="none" d="m22 3 1.5 5 5 2-5 1.4-2 5-1.5-5-5-2 5-1.5 3-1Z"/></symbol>
  <symbol id="gear" viewBox="0 0 32 32"><path d="m13 2 6 0 1 4 3 1 3-1.5 3 5-2.7 3v5l2.7 3-3 5-4-1.5-2 1-1 4h-6l-1-4-3-1-3 1.5-3-5 2.7-3v-5l-2.7-3 3-5 3 1.5 3-1Z"/><circle cx="16" cy="16" r="5.1"/></symbol>
  <symbol id="run" viewBox="0 0 48 48"><circle cx="33" cy="7" r="4" fill="currentColor"/><path d="m12 18 7-6 9 3-7 12 9 5-5 11m-5-15-6 7H4m23-19 6 7 9-3" stroke-width="4"/><path d="M4 23h11M1 28h9M8 8h11"/></symbol>
  <symbol id="leap" viewBox="0 0 48 48"><path d="M3 42q9-5 16-4m8 0q12 1 17 4M10 31l-4 4m33-5 3 5"/><circle cx="26" cy="9" r="4" fill="currentColor"/><path d="m11 22 12-6 6 10 9-4 2 8M23 16l10-3 5-10M28 26l-7 6-9-4" stroke-width="4"/></symbol>
  <symbol id="wings" viewBox="0 0 48 48"><path d="M24 39C19 12 7 22 2 9c-1 10 4 15 10 16l-5 1c3 4 7 6 12 6l-5 2 10 5c5-27 17-17 22-30 1 10-4 15-10 16l5 1c-3 4-7 6-12 6l5 2Z" fill="currentColor"/></symbol>
  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 7 19 19 8 24 13 13Z"/><path d="m23 7-4 12-6-6Z" fill="currentColor"/></symbol>
 </defs></svg>
-<script src="./game.min.js?v=e2b0b5b8c749" defer></script>
+<script src="./game.min.js?v=2e1b33686e8d" defer></script>
 </body></html>
