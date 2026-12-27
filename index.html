@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#152d43">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23132f45' stroke='%23ffdf8e' stroke-width='2'/%3E%3Cpath fill='%23ffdf8e' d='M24 3L30 18L43 24L30 30L24 45L18 30L5 24L18 18Z'/%3E%3Cpath fill='%2341bfae' d='M24 14L29 24L24 34L19 24Z'/%3E%3C/svg%3E">
 <title>空の残響 ─ 廃都エリシア</title>
-<link rel="stylesheet" href="./style.css?v=b84a87ca34de">
+<link rel="stylesheet" href="./style.css?v=e246db8a633c">
 </head>
 <body>
 <canvas id="view" aria-label="廃都エリシアの3D探索"></canvas>
@@ -23,7 +23,7 @@
  </nav>
  <button id="hero" title="リリアの鑑賞 (P)" aria-label="リリアの鑑賞"><span class="portrait"></span><span><strong>リリア <svg><use href="#crystal"/></svg></strong><span id="health" aria-label="体力"><span></span></span><span id="vital" aria-label="スタミナ"><span></span></span></span></button>
  <button hidden id="remedy" title="月露の薬 (H)" aria-label="月露の薬で回復"><svg><use href="#tonic"/></svg><strong>2</strong><kbd>H</kbd></button>
- <div id="journeyClock"><svg><use href="#dayIcon"/></svg><time></time></div>
+ <button id="journeyClock" title="旅の写真 (G)" aria-label="旅の写真を撮る"><svg><use href="#dayIcon"/></svg><time></time><svg class="cameraGlyph"><use href="#cameraIcon"/></svg></button>
  <div id="arrive" hidden><i></i><strong></strong><small></small></div>
  <button id="repeatCourse" hidden><kbd>T</kbd>再挑戦</button>
  <div id="stick"><div></div></div>
@@ -42,6 +42,23 @@
  <button id="tame" hidden aria-label="テイムする"><kbd>F</kbd><svg><use href="#paw"/></svg><strong>テイム</strong></button>
  <div id="notice" role="status" hidden></div>
 </main>
+<aside id="photograph" hidden aria-label="旅の写真" tabindex="-1">
+ <div class="photoTitle">
+  <button id="photoExit" aria-label="探索に戻る" title="探索に戻る (Esc)"><svg viewBox="0 0 32 32"><path d="M16 6 6 16l10 10M6 16h21"/></svg></button>
+  <div><strong id="photoPlace"></strong><time id="photoTime"></time></div>
+ </div>
+ <button id="photoHide" title="表示を隠す (X)" aria-label="表示を隠す。画面を押すと戻ります"><svg viewBox="0 0 32 32"><path d="M3 13q13-17 26 0M3 13q13 17 26 0M7 19l-3 4m21-4 3 4m-12-2v5"/><circle cx="16" cy="13" r="3"/></svg>表示を隠す</button>
+ <div id="photoNote" role="status" hidden></div>
+ <div class="photoBar">
+  <label><output id="photoRatio" for="photoScale"></output><input id="photoScale" type="range" min="0.55" max="3.5" step="0.01" value="1" aria-label="ズーム"></label>
+  <button id="shutter" aria-label="写真を保存" title="写真を保存 (Enter)"><svg><use href="#cameraIcon"/></svg></button>
+  <div>
+   <button id="photoGrid" title="三分割線 (F)" aria-pressed="false" aria-label="三分割線"><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="2"/><path d="M3 12h26M3 20h26M12 4v24M20 4v24"/></svg></button>
+   <button id="photoReset" title="構図を戻す (R)" aria-label="構図を戻す"><svg viewBox="0 0 32 32"><path d="M6 5v8h8M6 13a10.8 10.8 0 1 1 .2 8"/></svg></button>
+  </div>
+ </div>
+ <div id="photoHelp"></div>
+</aside>
 <aside id="studio" hidden aria-label="リリアの鑑賞">
  <div id="signature"><span>LYRIA</span><strong>リリア</strong></div>
  <button id="tempo" title="再生速度を変える" hidden><span id="beat">歩き</span><span id="rate">1×</span></button>
@@ -96,6 +113,9 @@
 <div id="loading"><small>ELYSIA</small><h1>空の残響</h1><span role="status">廃都の記憶を読み込み中</span><button id="retry" hidden>再読み込み</button></div>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
 <defs>
+ <symbol id="bloom" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 43Q8 38 3 23q15 0 21 13 6-13 21-13-5 15-21 20Zm-9-14Q13 16 24 4q11 12 9 25M8 18l1-2M40 18l-1-2M24 36V19"/><path d="m24 13-2 7 2 5 2-5Z" fill="currentColor"/></g></symbol>
+ <symbol id="barque" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 31q19 4 37-1l-7 8H14ZM24 32V4l9 3-9 3M20 12 8 26h12ZM28 12q6 4 12 14H28q3-7 0-14M4 40q6 4 11 1 9 5 18 0 5 3 11-1"/></g></symbol>
+ <symbol id="orrery" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="24" cy="22" r="16"/><ellipse cx="24" cy="22" rx="22" ry="7" transform="rotate(-33 24 22)"/><path d="M16 43h16m-8-5v5m0-29 2.3 5.7L32 22l-5.7 2.3L24 30l-2.3-5.7L16 22l5.7-2.3Z" fill="currentColor"/></g></symbol>
  <symbol id="paw" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M6 29C5 25 9 23 12 20Q20 10 28 20C31 23 35 25 34 29Q33 35 26 33Q20 30 14 33Q7 35 6 29M5 10l3 3-1-8 5 6m23-1-3 3 1-8-5 6"/><g fill="currentColor" stroke="none"><ellipse cx="6" cy="17" rx="3.6" ry="5.3" transform="rotate(-24 6 17)"/><ellipse cx="15" cy="9" rx="3.8" ry="5.6" transform="rotate(-10 15 9)"/><ellipse cx="25" cy="9" rx="3.8" ry="5.6" transform="rotate(10 25 9)"/><ellipse cx="34" cy="17" rx="3.6" ry="5.3" transform="rotate(24 34 17)"/></g><path d="M20 19l1.8 4.2L26 25l-4.2 1.5L20 30l-1.5-3.5L14 25l4.5-1.8Z" stroke="none" fill="#33416a"/></symbol>
  <symbol id="sabre" viewBox="0 0 56 56"><path d="m17 34 2-7L41 6l10-2-3 11-21 21-6 1Z" fill="currentColor"/><path d="m21 34 24-23" stroke="#7771b9" stroke-width="2"/><path d="m8 29 10 6 5 3 6 10-12-6L5 48l9-11Z" fill="currentColor"/><path d="m12 27 5 9 10 4M7 50l13-13" stroke-width="4"/><path d="m9 5 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm33 20 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" stroke="none" fill="#ffde83"/></symbol>
  <symbol id="crystal" viewBox="0 0 32 32"><path d="M16 1 28 16 16 31 4 16Z M16 7 22 16 16 25 10 16Z" fill-rule="evenodd" fill="currentColor" stroke="none"/><path d="M1 16 13 13 16 5 19 13 31 16 19 19 16 27 13 19Z" fill="currentColor" stroke="none"/></symbol>
@@ -105,6 +125,7 @@
  <symbol id="muted" viewBox="0 0 32 32"><path d="m4 4 24 24M12 23V13m0-6 15-3v16M12 12l15-4" stroke-width="2.5"/><circle cx="8" cy="24" r="3.3" fill="currentColor"/></symbol>
  <symbol id="satchel" viewBox="0 0 32 32"><path d="M11 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M5 16v10q0 2 2 2h18q2 0 2-2V16M4 9q12-3 24 0v7l-9 3M13 19l-9-3V9"/><path fill="currentColor" stroke="none" d="m16 11 4 7-4 6-4-6Z"/><path d="M8 8v5m16-5v5"/></symbol>
  <symbol id="tonic" viewBox="0 0 32 32"><path d="M11 4h10v4H11zm1 4v4a9 9 0 1 0 8 0V8M8 19q4-3 8 0t8 0"/><path d="M12 23h8m-4-4v8"/></symbol>
+ <symbol id="cameraIcon" viewBox="0 0 32 32"><path d="M4 9h5l3-4h8l3 4h5q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V11q0-2 2-2Z"/><circle cx="16" cy="17" r="6.1"/><path d="M25 13h1"/></symbol>
  <symbol id="dayIcon" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.8"/><path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/></symbol>
  <symbol id="moonIcon" viewBox="0 0 32 32"><path d="M26 21A12 12 0 0 1 12 5a12.2 12.2 0 1 0 14 16Z"/><path fill="currentColor" stroke="none" d="m22 3 1.5 5 5 2-5 1.4-2 5-1.5-5-5-2 5-1.5 3-1Z"/></symbol>
  <symbol id="gear" viewBox="0 0 32 32"><path d="m13 2 6 0 1 4 3 1 3-1.5 3 5-2.7 3v5l2.7 3-3 5-4-1.5-2 1-1 4h-6l-1-4-3-1-3 1.5-3-5 2.7-3v-5l-2.7-3 3-5 3 1.5 3-1Z"/><circle cx="16" cy="16" r="5.1"/></symbol>
@@ -113,5 +134,5 @@
  <symbol id="wings" viewBox="0 0 48 48"><path d="M24 39C19 12 7 22 2 9c-1 10 4 15 10 16l-5 1c3 4 7 6 12 6l-5 2 10 5c5-27 17-17 22-30 1 10-4 15-10 16l5 1c-3 4-7 6-12 6l5 2Z" fill="currentColor"/></symbol>
  <symbol id="compass" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M23 7 19 19 8 24 13 13Z"/><path d="m23 7-4 12-6-6Z" fill="currentColor"/></symbol>
 </defs></svg>
-<script src="./game.min.js?v=870fe6c1e950" defer></script>
+<script src="./game.min.js?v=c515f5ae79c1" defer></script>
 </body></html>
