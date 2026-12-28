@@ -22,4 +22,6 @@ SOFTWARE.
 
 
 Reference: Gait Motion 0.1.0, https://github.com/na-bey/gait-motion
+Additional movement study: Gait Motion Lab, https://github.com/na-bey/gait-motion-lab
+Reference revision ff9599b90a14a932f018c80e59bf910113df4df5, same MIT notice above.
 The model, game controller and performance in this game are original.
